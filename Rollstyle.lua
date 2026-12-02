@@ -1,34 +1,6 @@
 -- =====================================================================
--- PHUOCTHOPC AUTO ROLL & CONFIG SYSTEM - V1.0
+-- PHUOCTHOPC AUTO ROLL & CONFIG SYSTEM - V1.1 (NO KEY)
 -- =====================================================================
-
-local VALID_KEYS = {
-    ["PHUOCTHO-2026"] = true,
-    ["VIP-KEY-01"] = true,
-}
-
-local GET_KEY_LINK = "https://example.com/get-key" -- Thay bằng link lấy key của bạn
-
--- Kiểm tra Key từ getgenv().ACTIVE_KEY
-local function validateKey()
-    local rawKey = getgenv().ACTIVE_KEY
-    if type(rawKey) ~= "string" then
-        return false
-    end
-    local cleanKey = rawKey:match("^%s*(.-)%s*$")
-    return VALID_KEYS[cleanKey] == true
-end
-
-if not validateKey() then
-    warn("❌ [PhuocTho System] Key không hợp lệ hoặc chưa nhập!")
-    warn("👉 Lấy key tại: " .. GET_KEY_LINK)
-    if setclipboard then
-        pcall(function()
-            setclipboard(GET_KEY_LINK)
-        end)
-    end
-    return
-end
 
 -- Khởi tạo cấu hình mặc định nếu người dùng truyền thiếu trường
 local defaultConfig = {
@@ -115,7 +87,7 @@ end
 local Window = Rayfield:CreateWindow({
     Name = "PHUOCTHOPC ROLL SYSTEM",
     LoadingTitle = "PhuocThoPC Auto Roll",
-    LoadingSubtitle = "Key Verified • Slot " .. tostring(cfg.selectedSlot),
+    LoadingSubtitle = "Direct Load • Slot " .. tostring(cfg.selectedSlot),
     ConfigurationSaving = { Enabled = false },
     KeySystem = false
 })
@@ -246,6 +218,6 @@ end)
 
 Rayfield:Notify({
     Title = "PHUOCTHOPC SYSTEM",
-    Content = "Key hợp lệ! Đã tải cấu hình thành công.",
+    Content = "Đã tải cấu hình thành công.",
     Duration = 3
 })
